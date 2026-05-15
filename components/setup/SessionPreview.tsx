@@ -58,7 +58,7 @@ export function SessionPreview({ scripts, groups, totalCards, audioEnabled }: Se
         </div>
 
         <div className="flex items-center justify-between rounded-2xl border border-sumi/10 bg-white/50 px-4 py-3">
-          <span className="text-stone">Audio prompts</span>
+          <span className="text-stone">Native audio</span>
           <span className="font-bold text-ink">{audioEnabled ? "Enabled" : "Muted"}</span>
         </div>
       </div>

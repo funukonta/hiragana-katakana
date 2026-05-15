@@ -1,6 +1,6 @@
 # KanaFlash
 
-KanaFlash is a Japanese kana flashcard app built with Next.js App Router, TypeScript, and Tailwind CSS. Learners can drill Hiragana and Katakana by row, reveal romaji answers, replay audio through the Web Speech API, and review saved session history.
+KanaFlash is a Japanese kana flashcard app built with Next.js App Router, TypeScript, and Tailwind CSS. Learners can drill Hiragana and Katakana by row, reveal romaji answers, replay native Japanese kana audio, and review saved session history.
 
 ## Run locally
 
@@ -17,6 +17,15 @@ Open <http://localhost:3000>.
 npm run build
 npm run start
 ```
+
+## Audio
+
+KanaFlash now speaks the actual kana character instead of English/romaji text.
+
+- Default: `/api/tts` proxies the public TTS.quest VOICEVOX endpoint for native Japanese voice audio.
+- Fallback: browser Web Speech API with `ja-JP` and the best available Japanese voice.
+- Self-host option: set `KANAFLASH_VOICEVOX_API_BASE` to your own VOICEVOX-compatible synthesis endpoint.
+- Disable remote calls: set `KANAFLASH_TTS_PROVIDER=web-speech`.
 
 ## History storage
 
@@ -35,6 +44,9 @@ See `.env.example`.
 - `HISTORY_CLEAR_PASSPHRASE` — optional override for the clear-history passphrase. Defaults to `epanganteng`.
 - `BLOB_READ_WRITE_TOKEN` — provided by Vercel Blob when connected.
 - `KANAFLASH_HISTORY_DRIVER=vercel-blob` — optional explicit Blob storage mode.
+- `KANAFLASH_TTS_PROVIDER=web-speech` — optional remote TTS disable switch.
+- `KANAFLASH_VOICEVOX_API_BASE` — optional VOICEVOX-compatible synthesis endpoint override.
+- `KANAFLASH_VOICEVOX_SPEAKER` — optional speaker id for the VOICEVOX-compatible API. Defaults to `3`.
 
 ## Routes
 
@@ -42,3 +54,4 @@ See `.env.example`.
 - `/study` — flashcard session
 - `/history` — session history and clear-history flow
 - `/api/history` — JSON-lines history API
+- `/api/tts` — native Japanese kana audio proxy

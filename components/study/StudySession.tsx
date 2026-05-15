@@ -7,7 +7,7 @@ import { ActionButtons } from "@/components/study/ActionButtons";
 import { Flashcard } from "@/components/study/Flashcard";
 import { ScoreBar } from "@/components/study/ScoreBar";
 import { SessionSummary } from "@/components/study/SessionSummary";
-import { speakRomaji } from "@/lib/audio";
+import { speakKana } from "@/lib/audio";
 import type { KanaEntry } from "@/lib/kana-data";
 import type { HistorySession } from "@/lib/history-utils";
 import {
@@ -126,7 +126,7 @@ export function StudySession() {
     setSession((current) => ({ ...current, revealed: true }));
 
     if (config.audioEnabled) {
-      speakRomaji(currentCard.romaji);
+      speakKana(currentCard.kana, currentCard.romaji);
     }
   }
 

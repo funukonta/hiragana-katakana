@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import type { KanaEntry } from "@/lib/kana-data";
-import { speakRomaji } from "@/lib/audio";
+import { speakKana } from "@/lib/audio";
 import { displayScriptName } from "@/lib/session-utils";
 
 type FlashcardProps = {
@@ -14,13 +14,13 @@ type FlashcardProps = {
 export function Flashcard({ card, revealed, audioEnabled }: FlashcardProps) {
   useEffect(() => {
     if (audioEnabled) {
-      speakRomaji(card.romaji);
+      speakKana(card.kana, card.romaji);
     }
   }, [audioEnabled, card.kana, card.romaji]);
 
   function replayAudio() {
     if (audioEnabled) {
-      speakRomaji(card.romaji);
+      speakKana(card.kana, card.romaji);
     }
   }
 
